@@ -4,11 +4,11 @@ import projects from "../../constants/projects";
 
 <div class="wrap">
   <section id="projects">
-    <div class="shead"><span class="n">03</span><h2>Selected Work</h2><span class="rule"></span></div>
+    <div class="shead"><span class="n">03</span><h2>Side Projects</h2><span class="rule"></span></div>
     <div class="projlist" data-accordion>
       {projects.map((project, index) => {
         const bodyId = `proj-body-${index}`;
-        const isExternal = project.link.url !== "#";
+        const isExternal = project.link?.url !== "#";
         return (
           <div class="proj">
             <button
@@ -30,15 +30,17 @@ import projects from "../../constants/projects";
               <div class="proj-inner">
                 <div>
                   {project.paragraphs.map((p) => <p>{p}</p>)}
-                  <a
-                    class="visit"
-                    href={project.link.url}
-                    data-h
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noreferrer" : undefined}
-                  >
-                    {project.link.text} →
-                  </a>
+                  {project.link && (
+                    <a
+                      class="visit"
+                      href={project.link.url}
+                      data-h
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noreferrer" : undefined}
+                    >
+                      {project.link.text} →
+                    </a>
+                  )}
                 </div>
                 <div>
                   <div class="dl">Stack &amp; role</div>
