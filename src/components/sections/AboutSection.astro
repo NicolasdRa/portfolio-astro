@@ -30,7 +30,7 @@ const { paragraphs, stack } = about;
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.14;
-    max-width: 16ch;
+    max-width: 24ch;
     margin-bottom: 44px;
   }
 
@@ -90,6 +90,24 @@ const { paragraphs, stack } = about;
     .about-grid {
       grid-template-columns: 1fr;
       gap: 32px;
+    }
+
+    .stack .srow {
+      grid-template-columns: 78px 1fr;
+      gap: 14px;
+    }
+
+    .stack dt {
+      font-size: var(--m-label);
+      letter-spacing: 0.08em;
+    }
+
+    .stack dd {
+      font-size: var(--m-sub);
+    }
+
+    .about-grid p {
+      font-size: var(--m-body);
     }
   }
 </style>

@@ -13,6 +13,13 @@
   --font-sans: "Familjen Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
+  /* phone type roles, applied in each component's small-screen query */
+  --m-lead: 19px;
+  --m-body: 17px;
+  --m-sub: 16px;
+  --m-meta: 15px;
+  --m-label: 13px;
+
   --transition-base: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
   --transition-fast: all 0.15s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
@@ -185,6 +192,26 @@ section {
   flex: 1;
   height: 1px;
   background: var(--line);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 700px) {
+  section {
+    padding: 56px 0;
+  }
+
+  .shead {
+    margin-bottom: 30px;
+  }
 }
 
 /* ============================================
