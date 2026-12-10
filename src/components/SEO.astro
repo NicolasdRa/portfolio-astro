@@ -16,8 +16,8 @@ interface Props {
 }
 
 const {
-  title = 'Nicolás di Rago — Frontend Engineer',
-  description = 'Berlin-based frontend engineer at Nuuk GmbH and M.Sc. student at HTW Berlin — backend-capable, five years shipping production web apps front to back.',
+  title = 'Nicolás di Rago | Senior Frontend Engineer',
+  description = 'Berlin-based frontend engineer at Nuuk GmbH and M.Sc. student at HTW Berlin. Backend-capable, over five years shipping production web apps front to back.',
   keywords = [
     'frontend engineer',
     'react developer',
@@ -44,7 +44,7 @@ const {
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString() || 'https://www.nicolasdirago.dev';
-const siteTitle = 'Nicolás di Rago — Frontend Engineer';
+const siteTitle = 'Nicolás di Rago | Senior Frontend Engineer';
 const twitterUsername = '@nicolasdiRago';
 
 // Format the page title
@@ -150,7 +150,7 @@ const currentUrl = new URL(Astro.url.pathname, siteUrl).toString();
       "name": author,
       "url": siteUrl,
       "image": absoluteImageUrl,
-      "jobTitle": "Frontend Engineer",
+      "jobTitle": "Senior Frontend Engineer",
       "worksFor": {
         "@type": "Organization",
         "name": "Nuuk GmbH"
@@ -172,7 +172,7 @@ const currentUrl = new URL(Astro.url.pathname, siteUrl).toString();
       },
       "sameAs": [
         "https://github.com/NicolasdRa",
-        "https://www.linkedin.com/in/nicol%C3%A1s-di-rago-tango-code",
+        "https://www.linkedin.com/in/nicolasdirago",
         "https://x.com/nicolsdi_rago2"
       ],
       "email": "mailto:nicolasdirago@gmail.com"

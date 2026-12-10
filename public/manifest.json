@@ -1,7 +1,7 @@
 {
   "name": "Nicolás di Rago Portfolio",
   "short_name": "NdR Portfolio",
-  "description": "Berlin-based frontend engineer — shipping production web apps front to back",
+  "description": "Berlin-based frontend engineer shipping production web apps front to back",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0c0b0a",

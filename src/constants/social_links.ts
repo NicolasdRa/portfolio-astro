@@ -6,16 +6,10 @@ const data = [
     url: 'https://github.com/NicolasdRa',
   },
   {
-    id: 2,
-    name: 'Codersrank',
-    icon: 'codersrank',
-    url: 'https://profile.codersrank.io/user/nicolasdra/',
-  },
-  {
     id: 3,
     name: 'Linkedin',
     icon: 'linkedin',
-    url: 'https://www.linkedin.com/in/nicol%C3%A1s-di-rago-tango-code/',
+    url: 'https://www.linkedin.com/in/nicolasdirago/',
   },
   {
     id: 4,
