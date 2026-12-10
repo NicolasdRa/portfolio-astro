@@ -10,7 +10,7 @@
   --acc: #c8f14a;
   --line: #1f1e1c;
 
-  --font-sans: "Space Grotesk", sans-serif;
+  --font-sans: "Familjen Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   --transition-base: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -31,12 +31,9 @@
    ============================================ */
 
 @font-face {
-  font-family: "Space Grotesk";
-  src:
-    local("Space Grotesk"),
-    url("/fonts/SpaceGrotesk-VariableFont_wght.woff2") format("woff2"),
-    url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
-  font-weight: 300 700;
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/FamiljenGrotesk-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
