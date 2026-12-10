@@ -30,7 +30,7 @@ import links from "../constants/links";
   </div>
 </nav>
 
-<div class="mobnav" id="mobnav" aria-hidden="true" inert>
+<div class="mobnav" id="mobnav" aria-hidden="true" inert data-lenis-prevent>
   <button type="button" class="mobclose" data-mob-close data-h aria-label="Close menu">&times;</button>
   {links.map((link, index) => (
     <a href={link.url} data-mob-link data-h><span>0{index + 1}</span>{link.text}</a>

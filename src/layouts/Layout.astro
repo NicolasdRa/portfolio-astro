@@ -100,6 +100,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.nico
       <Footer />
     </div>
 
+    <script>
+      import Lenis from "lenis";
+      import "lenis/dist/lenis.css";
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new Lenis({ lerp: 0.12, autoRaf: true, anchors: true });
+      }
+    </script>
+
     <!-- Global theme toggle script -->
     <script is:inline>
       // Only initialize once
