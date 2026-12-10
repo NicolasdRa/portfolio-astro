@@ -8,7 +8,7 @@ const about = {
   stack: [
     { label: "Frontend", items: "TypeScript · React · Next.js · Solid.js · SolidStart · Astro" },
     { label: "UI", items: "Tailwind CSS · Radix UI · shadcn/ui · TanStack Query" },
-    { label: "Backend", items: "Node.js · NestJS · Fastify · REST · GraphQL" },
+    { label: "Backend", items: "Node.js · NestJS · Fastify · REST · GraphQL · Python (basic)" },
     { label: "Data", items: "PostgreSQL · MongoDB · Drizzle · Prisma" },
     { label: "CMS & TV", items: "Payload CMS · Contentful · Capacitor · webOS · Tizen" },
     { label: "Tooling", items: "Docker · GitHub Actions · Hetzner Cloud · Playwright · Vitest · Jest" },
