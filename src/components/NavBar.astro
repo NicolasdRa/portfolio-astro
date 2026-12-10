@@ -16,22 +16,14 @@ import links from "../constants/links";
         aria-label="Switch color theme"
       ></button>
     </div>
-    <button
-      type="button"
-      class="burger"
-      data-mob-open
-      data-h
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobnav"
-    >
-      <span></span><span></span><span></span>
+    <button type="button" class="burger" data-mob-open data-h aria-expanded="false" aria-controls="mobnav">
+      <span class="when-closed">menu</span><span class="when-open">close</span>
+      <span class="pm" aria-hidden="true"></span>
     </button>
   </div>
 </nav>
 
 <div class="mobnav" id="mobnav" aria-hidden="true" inert data-lenis-prevent>
-  <button type="button" class="mobclose" data-mob-close data-h aria-label="Close menu">&times;</button>
   {links.map((link, index) => (
     <a href={link.url} data-mob-link data-h><span>0{index + 1}</span>{link.text}</a>
   ))}
@@ -63,8 +55,12 @@ import links from "../constants/links";
     top: 0;
     left: 0;
     right: 0;
-    z-index: 50;
+    z-index: 70;
     padding: 22px 0;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
   }
 
   .nrow {
@@ -127,18 +123,56 @@ import links from "../constants/links";
 
   .burger {
     display: none;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    /* negative margin keeps the 44px tap area without pushing the label off the gutter */
+    margin-right: -6px;
+    padding: 0 6px;
     background: none;
     border: 0;
-    padding: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--m-meta);
+    color: var(--ink);
   }
 
-  .burger span {
-    width: 24px;
-    height: 1.5px;
-    background: var(--ink);
+  .burger[aria-expanded="false"] .when-open,
+  .burger[aria-expanded="true"] .when-closed {
+    display: none;
+  }
+
+  .burger .pm {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    flex: none;
+  }
+
+  .burger .pm::before,
+  .burger .pm::after {
+    content: "";
+    position: absolute;
+    background: var(--acc);
     transition: 0.3s;
+  }
+
+  .burger .pm::before {
+    top: 7.25px;
+    left: 0;
+    width: 16px;
+    height: 1.5px;
+  }
+
+  .burger .pm::after {
+    top: 0;
+    left: 7.25px;
+    width: 1.5px;
+    height: 16px;
+  }
+
+  .burger[aria-expanded="true"] .pm::after {
+    transform: rotate(90deg);
+    opacity: 0;
   }
 
   .ttoggle {
@@ -168,6 +202,16 @@ import links from "../constants/links";
   }
 
   @media (max-width: 760px) {
+    nav {
+      padding: 8px 0;
+    }
+
+    /* once content scrolls under the bar it gets a solid ground and a hairline */
+    nav.scrolled {
+      background: var(--bg);
+      border-bottom-color: var(--line);
+    }
+
     .nlinks {
       display: none;
     }
@@ -177,17 +221,23 @@ import links from "../constants/links";
     }
   }
 
+  @media (max-width: 600px) {
+    .nrow {
+      padding: 0 24px;
+    }
+  }
+
   .mobnav {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    background: var(--bg);
     transform: translateY(-100%);
     transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 0 40px;
+    padding: 0 24px;
     gap: 6px;
   }
 
@@ -206,16 +256,6 @@ import links from "../constants/links";
     font-size: 13px;
     color: var(--acc);
     margin-right: 14px;
-  }
-
-  .mobclose {
-    position: absolute;
-    top: 26px;
-    right: 30px;
-    font-size: 34px;
-    background: none;
-    border: 0;
-    color: var(--ink);
   }
 
   .mobnav .ttoggle {
@@ -271,7 +311,6 @@ import links from "../constants/links";
   function initMobNav() {
     const mobnav = document.getElementById("mobnav");
     const openBtn = document.querySelector<HTMLButtonElement>("[data-mob-open]");
-    const closeBtn = document.querySelector<HTMLButtonElement>("[data-mob-close]");
     const mobLinks = document.querySelectorAll<HTMLAnchorElement>("[data-mob-link]");
 
     if (!mobnav || !openBtn) return;
@@ -285,7 +324,6 @@ import links from "../constants/links";
       mobnav.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       openBtn.setAttribute("aria-expanded", "true");
-      closeBtn?.focus();
     };
 
     const closeNav = () => {
@@ -298,22 +336,23 @@ import links from "../constants/links";
       openBtn.focus();
     };
 
-    openBtn.addEventListener("click", openNav);
-    closeBtn?.addEventListener("click", closeNav);
+    openBtn.addEventListener("click", () => (isOpen ? closeNav() : openNav()));
     mobLinks.forEach((link) => link.addEventListener("click", closeNav));
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen) closeNav();
     });
 
-    // Focus trap — keep Tab within the overlay while it's open
-    mobnav.addEventListener("keydown", (e) => {
+    // Focus trap: Tab cycles through the toggle and the overlay while it is open
+    document.addEventListener("keydown", (e) => {
       if (e.key !== "Tab" || !isOpen) return;
 
-      const focusable = mobnav.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      if (focusable.length === 0) return;
+      const focusable = [
+        openBtn,
+        ...mobnav.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ];
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -329,4 +368,9 @@ import links from "../constants/links";
   }
 
   initMobNav();
+
+  const navEl = document.querySelector("nav");
+  const onScroll = () => navEl?.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 </script>
